@@ -20,6 +20,8 @@
 		{#if site.formEndpoint}
 			<form method="POST" action={site.formEndpoint}>
 				<input type="hidden" name="_subject" value="[APPLICATION] achomesnc.com" />
+				<!-- A trap for automatic spam: people never see or fill this box. -->
+				<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
 				<label for="a-name">{t('Full name', 'Nombre completo')}</label>
 				<input id="a-name" name="name" required />
 				<label for="a-email">{t('Email', 'Correo electrónico')}</label>

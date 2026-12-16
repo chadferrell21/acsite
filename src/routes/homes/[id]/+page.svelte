@@ -61,8 +61,8 @@
 			{/if}
 			<p>
 				{home.terms[$lang] ?? home.terms.en}{#if home.beds}
-					· {home.beds} {t('bed', 'hab')} · {home.baths} {t('bath', 'baños')}{/if}{#if home.sqft}
-					· {home.sqft} {t('sq ft', 'pies²')}{/if}
+					{' '}· {home.beds} {t('bed', 'hab')} · {home.baths} {t('bath', 'baños')}{/if}{#if home.sqft}
+					{' '}· {home.sqft} {t('sq ft', 'pies²')}{/if}
 			</p>
 			{#if home.address}<p>{home.address}</p>{/if}
 			<p>

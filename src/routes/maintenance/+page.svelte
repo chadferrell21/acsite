@@ -18,7 +18,7 @@
 				'Díganos qué necesita atención. Para emergencias (olor a gas, fuga de agua grave, sin calefacción en invierno), escriba EMERGENCIA en la primera línea.')}
 		</p>
 
-		{#if site.formEndpoint}
+		{#if site.maintenanceForm && site.formEndpoint}
 			<form method="POST" action={site.formEndpoint}>
 				<input type="hidden" name="_subject" value="[MAINT] achomesnc.com" />
 				<label for="m-name">{t('Your name', 'Su nombre')}</label>

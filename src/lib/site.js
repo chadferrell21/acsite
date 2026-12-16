@@ -8,5 +8,8 @@ export const site = {
 	// Free form relay: create a form at formspree.io, paste its ID
 	// ("https://formspree.io/f/XXXXXXX"). Empty = forms show the email
 	// address instead of submitting.
-	formEndpoint: ''                              // TODO when ready
+	formEndpoint: 'https://formspree.io/f/xljnlozj',
+	// Owner's ruling 2026-12-16: maintenance requests stay email only,
+	// so the maintenance page does not use the form. true = use it.
+	maintenanceForm: false
 };
