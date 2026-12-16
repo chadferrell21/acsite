@@ -16,7 +16,10 @@
 		<div class="card" style="margin-bottom:1rem">
 			<p class="eyebrow">{t('Phone', 'Teléfono')}</p>
 			{#each site.phones as ph}
-				<p style="margin:0.2rem 0"><a href="tel:{ph.replace(/-/g, '')}"><strong>{ph}</strong></a></p>
+				<p style="margin:0.2rem 0">
+					<a href="tel:{ph.replace(/-/g, '')}"><strong>{ph}</strong></a>
+					— {ph === site.textPhone ? t('call or text', 'llamadas o mensajes de texto') : t('calls only', 'solo llamadas')}
+				</p>
 			{/each}
 			<p class="eyebrow" style="margin-top:1rem">{t('Email', 'Correo')}</p>
 			<p><a href="mailto:{site.email}">{site.email}</a></p>

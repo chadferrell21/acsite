@@ -1,7 +1,20 @@
 <script>
 	import { lang, pickFactory } from '$lib/i18n.js';
+	import { onMount } from 'svelte';
 	import { site } from '$lib/site.js';
+	import { listings } from '$lib/data/listings.js';
 	let t = $derived(pickFactory($lang));
+	// What is sent for each home: its plain title and its listing code.
+	const sent = (h) => `${h.title.en} [${h.id}]`;
+	// Short name for the list, so it fits a phone: "133 Lutz Dr".
+	const street = (h) => h.title.en.split('— ').pop();
+	let chosen = $state('');
+	// Arriving from a home's own page (/apply?home=FH133) picks that home.
+	onMount(() => {
+		const id = new URLSearchParams(window.location.search).get('home');
+		const hit = listings.find((h) => h.id === id);
+		if (hit) chosen = sent(hit);
+	});
 </script>
 
 <svelte:head>
@@ -28,6 +41,15 @@
 				<input id="a-email" name="email" type="email" required />
 				<label for="a-phone">{t('Phone', 'Teléfono')}</label>
 				<input id="a-phone" name="phone" />
+				<label for="a-home">{t('Which home are you applying for? (optional)', '¿Qué casa le interesa? (opcional)')}</label>
+				<select id="a-home" name="home" bind:value={chosen}>
+					<option value="">{t('Not sure yet / any home', 'Aún no sé / cualquier casa')}</option>
+					{#each listings as h}
+						<option value={sent(h)}>
+							{street(h)} · {h.price || (h.terms[$lang] ?? h.terms.en)}
+						</option>
+					{/each}
+				</select>
 				<label for="a-notes">{t('Anything you want us to know? (optional)', '¿Algo que quiera contarnos? (opcional)')}</label>
 				<textarea id="a-notes" name="notes"></textarea>
 				<p style="margin-top:1rem"><button class="btn" type="submit">{t('Send application', 'Enviar solicitud')}</button></p>

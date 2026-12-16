@@ -47,6 +47,12 @@
 					{t('— include your community, lot number, and what needs fixing. Photos help.',
 						'— incluya su comunidad, número de lote y qué necesita reparación. Las fotos ayudan.')}
 				</p>
+				{#if site.textPhone}
+					<p style="margin:0">
+						{t('Or text us at', 'O envíenos un mensaje de texto al')}
+						<a href="sms:{site.textPhone.replace(/-/g, '')}">{site.textPhone}</a>.
+					</p>
+				{/if}
 			</div>
 		{/if}
 	</div>
