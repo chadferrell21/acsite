@@ -35,11 +35,14 @@ export const listings = [
 		id: 'H211',
 		park: 'haven',
 		lot: '211',
-		beds: null, baths: null, sqft: null,
-		price: '',
-		terms: { en: 'Available — ask for details', es: 'Disponible — pida detalles' },
+		beds: 2, baths: 1, sqft: null,
+		price: '$1,000/mo',
+		terms: { en: 'For rent', es: 'En renta' },
 		address: '211 Hogan Rd, Dallas, NC 28034',
-		title: { en: 'Home at 211 Hogan Rd', es: 'Casa en 211 Hogan Rd' },
+		title: {
+			en: '2 bed / 1 bath home — 211 Hogan Rd',
+			es: 'Casa de 2 hab / 1 baño — 211 Hogan Rd'
+		},
 		photos: []
 	},
 	{
@@ -59,11 +62,14 @@ export const listings = [
 		id: 'FH133',
 		park: 'forest-hills',
 		lot: '133',
-		beds: null, baths: null, sqft: null,
-		price: '',
+		beds: 3, baths: 2, sqft: null,
+		price: '$1,200/mo',
 		address: '133 Lutz Dr, Dallas, NC 28034',
-		terms: { en: 'Available — ask for details', es: 'Disponible — pida detalles' },
-		title: { en: 'Home at 133 Lutz Dr', es: 'Casa en 133 Lutz Dr' },
+		terms: { en: 'For rent', es: 'En renta' },
+		title: {
+			en: '3 bed / 2 bath home — 133 Lutz Dr',
+			es: 'Casa de 3 hab / 2 baños — 133 Lutz Dr'
+		},
 		photos: [
 			{ f: 'fh133/01-front', en: 'Front of the home', es: 'Frente de la casa' },
 			{ f: 'fh133/02-living-room', en: 'Living room, open to the kitchen', es: 'Sala abierta a la cocina' },

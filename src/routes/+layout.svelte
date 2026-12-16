@@ -48,7 +48,9 @@
 			</p>
 		</div>
 		<div class="footlinks">
-			<a href="tel:{site.phones[0].replace(/-/g, '')}">{site.phones[0]}</a>
+			{#each site.phones as ph}
+				<a href="tel:{ph.replace(/-/g, '')}">{ph}</a>
+			{/each}
 			<a href="mailto:{site.email}">{site.email}</a>
 			<a href="/apply">{t('Rental application', 'Solicitud de renta')}</a>
 			<a href="/maintenance">{t('Maintenance requests', 'Solicitudes de mantenimiento')}</a>
