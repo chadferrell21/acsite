@@ -65,7 +65,11 @@ export const listings = [
 		beds: 3, baths: 2, sqft: null,
 		price: '$1,200/mo',
 		address: '133 Lutz Dr, Dallas, NC 28034',
-		terms: { en: 'For rent', es: 'En renta' },
+		// Spoken for 2026-12-21 (owner). rented: true keeps a home on
+		// the list marked as rented and takes away its Apply buttons;
+		// it leaves the front page, its park's page and the form.
+		rented: true,
+		terms: { en: 'Rented', es: 'Rentada' },
 		title: {
 			en: '3 bed / 2 bath home — 133 Lutz Dr',
 			es: 'Casa de 3 hab / 2 baños — 133 Lutz Dr'

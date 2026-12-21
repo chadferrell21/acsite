@@ -6,7 +6,7 @@
 	let { data } = $props();
 	let t = $derived(pickFactory($lang));
 	let park = $derived(data.park);
-	let open = $derived(listings.filter((h) => h.park === park.slug));
+	let open = $derived(listings.filter((h) => h.park === park.slug && !h.rented));
 	let notices = $derived(
 		news.filter((n) => n.park === park.slug || n.park === 'all').slice(0, 3)
 	);

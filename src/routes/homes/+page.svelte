@@ -7,11 +7,13 @@
 	import { parks, parkBySlug } from '$lib/data/parks.js';
 	let t = $derived(pickFactory($lang));
 	let filter = $state('all');
-	// Homes with photos are shown first; the rest keep their listed order.
+	// Homes still open come first, then homes with photos; the rest
+	// keep their listed order. A rented home goes last.
 	let shown = $derived(
 		listings
 			.filter((h) => filter === 'all' || h.park === filter)
-			.toSorted((a, b) => (b.photos.length > 0) - (a.photos.length > 0))
+			.toSorted((a, b) =>
+				(!!a.rented - !!b.rented) || (b.photos.length > 0) - (a.photos.length > 0))
 	);
 	let mapEl;
 	$effect(() => {
@@ -32,7 +34,7 @@
 			const pts = [];
 			for (const p of parks) {
 				if (!p.lat) continue;
-				const open = listings.filter((h) => h.park === p.slug).length;
+				const open = listings.filter((h) => h.park === p.slug && !h.rented).length;
 				const m = L.marker([p.lat, p.lng]).addTo(map);
 				m.bindPopup(
 					`<strong>${p.name}</strong><br>${p.address}<br>` +
@@ -94,7 +96,9 @@
 					{#if h.photos.length}
 						<p><a href={'/homes/' + h.id}>{t('See all photos →', 'Ver todas las fotos →')}</a></p>
 					{/if}
-					<a class="btn" href="/apply">{t('Apply for this home', 'Solicitar esta casa')}</a>
+					{#if !h.rented}
+						<a class="btn" href="/apply">{t('Apply for this home', 'Solicitar esta casa')}</a>
+					{/if}
 				</div>
 			{/each}
 		</div>

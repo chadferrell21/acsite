@@ -70,8 +70,12 @@
 				{park?.lotRent[$lang] ?? park?.lotRent.en}
 			</p>
 			<p>
-				<a class="btn" href="/apply?home={home.id}">{t('Apply for this home', 'Solicitar esta casa')}</a>
-				<a class="btn gold" href="/contact" style="margin-left:0.55rem">{t('Ask a question', 'Hacer una pregunta')}</a>
+				{#if !home.rented}
+					<a class="btn" href="/apply?home={home.id}">{t('Apply for this home', 'Solicitar esta casa')}</a>
+					<a class="btn gold" href="/contact" style="margin-left:0.55rem">{t('Ask a question', 'Hacer una pregunta')}</a>
+				{:else}
+					<a class="btn" href="/homes">{t('See homes still available', 'Ver casas disponibles')}</a>
+				{/if}
 			</p>
 		</div>
 

@@ -12,7 +12,7 @@
 	// Arriving from a home's own page (/apply?home=FH133) picks that home.
 	onMount(() => {
 		const id = new URLSearchParams(window.location.search).get('home');
-		const hit = listings.find((h) => h.id === id);
+		const hit = listings.find((h) => h.id === id && !h.rented);
 		if (hit) chosen = sent(hit);
 	});
 </script>
@@ -44,7 +44,7 @@
 				<label for="a-home">{t('Which home are you applying for? (optional)', '¿Qué casa le interesa? (opcional)')}</label>
 				<select id="a-home" name="home" bind:value={chosen}>
 					<option value="">{t('Not sure yet / any home', 'Aún no sé / cualquier casa')}</option>
-					{#each listings as h}
+					{#each listings.filter((h) => !h.rented) as h}
 						<option value={sent(h)}>
 							{street(h)} · {h.price || (h.terms[$lang] ?? h.terms.en)}
 						</option>

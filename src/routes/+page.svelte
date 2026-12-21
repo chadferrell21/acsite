@@ -6,8 +6,8 @@
 	let t = $derived(pickFactory($lang));
 	// Homes that have photos lead; the rest keep their listed order.
 	const featured = [
-		...listings.filter((h) => h.photos.length),
-		...listings.filter((h) => !h.photos.length)
+		...listings.filter((h) => !h.rented && h.photos.length),
+		...listings.filter((h) => !h.rented && !h.photos.length)
 	].slice(0, 3);
 </script>
 
