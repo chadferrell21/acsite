@@ -43,7 +43,17 @@ export const listings = [
 			en: '2 bed / 1 bath home — 211 Hogan Rd',
 			es: 'Casa de 2 hab / 1 baño — 211 Hogan Rd'
 		},
-		photos: []
+		photos: [
+			{ f: 'h211/01-front', en: 'Front of the home with deck', es: 'Frente de la casa con terraza' },
+			{ f: 'h211/02-living-room', en: 'Living room, open to the kitchen', es: 'Sala abierta a la cocina' },
+			{ f: 'h211/03-living-from-kitchen', en: 'Living room seen from the kitchen', es: 'Sala vista desde la cocina' },
+			{ f: 'h211/04-kitchen', en: 'Kitchen with stove and refrigerator', es: 'Cocina con estufa y refrigerador' },
+			{ f: 'h211/05-bedroom-1', en: 'Bedroom with ceiling fan', es: 'Habitación con ventilador de techo' },
+			{ f: 'h211/06-bedroom-2', en: 'Second bedroom with ceiling fan', es: 'Segunda habitación con ventilador de techo' },
+			{ f: 'h211/07-closet', en: 'Bedroom closet', es: 'Clóset de la habitación' },
+			{ f: 'h211/08-bath', en: 'Bathroom with tub and shower', es: 'Baño con tina y regadera' },
+			{ f: 'h211/09-hall', en: 'Hallway with storage cabinets', es: 'Pasillo con gabinetes' }
+		]
 	},
 	{
 		id: 'FH135',
