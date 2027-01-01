@@ -1,5 +1,7 @@
-// One entry per available home. Prices by type: 2/1=$1,000, 2/2=$1,100,
-// 3/2=$1,200 — lot rent included (108 Lutz Dr, renovated: $1,400).
+// One entry per available home. Prices by type, raised by $100 by the
+// owner on 2027-01-01: 2/1=$1,100, 2/2=$1,200, 3/2=$1,300, lot rent
+// included. Homes listed before that day keep the price shown on them
+// until the owner says otherwise (108 Lutz Dr, renovated: $1,400).
 // Photos: static/photos/<home>/NAME.jpg (large) and NAME-sm.jpg (small),
 // listed per home as { f: '<home>/NAME', en: '...', es: '...' }; the
 // first photo is the cover.
@@ -56,6 +58,20 @@ export const listings = [
 		]
 	},
 	{
+		id: 'H123',
+		park: 'haven',
+		lot: '123',
+		beds: 2, baths: 2, sqft: null,
+		price: '$1,200/mo',
+		terms: { en: 'For rent', es: 'En renta' },
+		address: '123 Pistol Rd, Dallas, NC 28034',
+		title: {
+			en: '2 bed / 2 bath home — 123 Pistol Rd',
+			es: 'Casa de 2 hab / 2 baños — 123 Pistol Rd'
+		},
+		photos: []
+	},
+	{
 		id: 'FH135',
 		park: 'forest-hills',
 		lot: '135',
@@ -108,6 +124,89 @@ export const listings = [
 		title: {
 			en: 'Home under construction — 208 Lutz Dr',
 			es: 'Casa en construcción — 208 Lutz Dr'
+		},
+		photos: []
+	},
+	{
+		id: 'H107',
+		park: 'haven',
+		lot: '107',
+		beds: null, baths: null, sqft: null,
+		price: '',
+		address: '107 Pistol Rd, Dallas, NC 28034',
+		terms: { en: 'Coming soon', es: 'Próximamente' },
+		title: {
+			en: 'Home coming soon — 107 Pistol Rd',
+			es: 'Casa próximamente — 107 Pistol Rd'
+		},
+		photos: []
+	},
+	{
+		id: 'H109',
+		park: 'haven',
+		lot: '109',
+		beds: null, baths: null, sqft: null,
+		price: '',
+		address: '109 Pistol Rd, Dallas, NC 28034',
+		terms: { en: 'Coming soon', es: 'Próximamente' },
+		title: {
+			en: 'Home coming soon — 109 Pistol Rd',
+			es: 'Casa próximamente — 109 Pistol Rd'
+		},
+		photos: []
+	},
+	{
+		id: 'H111',
+		park: 'haven',
+		lot: '111',
+		beds: null, baths: null, sqft: null,
+		price: '',
+		address: '111 Pistol Rd, Dallas, NC 28034',
+		terms: { en: 'Coming soon', es: 'Próximamente' },
+		title: {
+			en: 'Home coming soon — 111 Pistol Rd',
+			es: 'Casa próximamente — 111 Pistol Rd'
+		},
+		photos: []
+	},
+	{
+		id: 'H550',
+		park: 'haven',
+		lot: '550',
+		beds: null, baths: null, sqft: null,
+		price: '',
+		address: '550 Old Willis School Rd, Dallas, NC 28034',
+		terms: { en: 'Coming soon', es: 'Próximamente' },
+		title: {
+			en: 'Home coming soon — 550 Old Willis School Rd',
+			es: 'Casa próximamente — 550 Old Willis School Rd'
+		},
+		photos: []
+	},
+	{
+		id: 'H570',
+		park: 'haven',
+		lot: '570',
+		beds: null, baths: null, sqft: null,
+		price: '',
+		address: '570 Old Willis School Rd, Dallas, NC 28034',
+		terms: { en: 'Coming soon', es: 'Próximamente' },
+		title: {
+			en: 'Home coming soon — 570 Old Willis School Rd',
+			es: 'Casa próximamente — 570 Old Willis School Rd'
+		},
+		photos: []
+	},
+	{
+		id: 'S111',
+		park: 'sherrill',
+		lot: '111',
+		beds: null, baths: null, sqft: null,
+		price: '',
+		terms: { en: 'Coming soon', es: 'Próximamente' },
+		title: {
+			en: 'Home coming soon — 111 Sherrill',
+			es: 'Casa próximamente — 111 Sherrill'
 		},
 		photos: []
 	}
